@@ -6,10 +6,15 @@
         <ul>
         {% for p in posts %}
             <li>
-            <b>{{ p.title }}</b> posted {{ p.created_on|timesince }} ago
+            <b><a href="{% url 'post-detail' p.id %}">{{ p.title }}</a></b> posted {{ p.created_on|timesince }} ago
             </li>
         {% endfor %}
         </ul>
 
+
+        <form>
+            <input type="text" name="q" placeholder="Search...">
+            <button type="submit">Search</button>
+            </form>
     </body>
 </html>

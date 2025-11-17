@@ -1,5 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.utils.text import slugify
+
 from .models import Post
+from .forms import PostForm
 
 # Create your views here.
 def list_posts_view(request):
@@ -36,3 +39,19 @@ def show_post(request, pid):
     p = Post.objects.get(pk=pid)
     c = {'post': p}
     return render(request, 'post_detail.html', c)
+
+def create_post_view(request):
+    
+    f = PostForm(request.POST or None)
+    c = {'form': f}
+
+    if f.is_valid():
+        p = f.save(commit=False)
+        p.slug = slugify(p.title)
+        p.save()
+        return redirect('post-detail', p.pk)
+    
+        
+         
+    
+    return render(request, 'post_create.html', c)
