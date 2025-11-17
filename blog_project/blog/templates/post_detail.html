@@ -1,0 +1,12 @@
+<html>
+    <body>
+        <h1>{{ post.title }}</h1>
+
+        <p>Posted {{ post.created_on }}</p>
+        <p>Status: {{ post.get_status_display }}</p>    
+
+        <div>
+            {{ post.body }}
+        </div>
+    </body>
+</html>

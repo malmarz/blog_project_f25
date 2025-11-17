@@ -16,3 +16,10 @@ class Post(models.Model):
     
     def __str__(self):
         return f"{self.id}-{self.title}"
+    
+class Comment(models.Model):
+  comment = models.TextField()
+  author = models.CharField(max_length=100, blank=True, null=True)
+  email = models.EmailField(blank=True, null=True)
+  created_on = models.DateTimeField(auto_now_add=True)
+  post = models.ForeignKey('Post', on_delete=models.CASCADE) 
