@@ -1,8 +1,8 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.utils.text import slugify
 
-from .models import Post
-from .forms import PostForm
+from .models import Post, Comment
+from .forms import PostForm, CommentForm
 
 # Create your views here.
 def list_posts_view(request):
@@ -12,6 +12,7 @@ def list_posts_view(request):
     p = Post.objects.all()
     # print("Posts:", len(posts))
     # print("First Post", posts[0])
+
     c = {
         'posts': p,
         'title': 'All Posts'
@@ -36,8 +37,17 @@ def search_posts_view(request, q):
     return render(request, 'post_list.html', c)
 
 def show_post(request, pid):
-    p = Post.objects.get(pk=pid)
-    c = {'post': p}
+    post = get_object_or_404(Post, pk=pid) 
+    f = CommentForm(request.POST or None, initial={'post': post.pk})
+    comments = post.comment_set.all().order_by('-created_on') 
+    c = {'post': post, 'comments': comments, 'form': f}
+    
+    if f.is_valid():
+        comment = f.save(commit=False)   # don’t save yet
+        comment.post = post              # attach the post
+        comment.save()                   # now save with post set
+        return redirect('post-detail', pid=post.id)
+
     return render(request, 'post_detail.html', c)
 
 def create_post_view(request):
