@@ -1,0 +1,32 @@
+<html>
+    <body>
+        <h1>{{ post.title }}</h1>
+
+        <p>Posted {{ post.created_on }}</p>
+        <p>Status: {{ post.get_status_display }}</p>    
+
+        <div>
+            {{ post.body }}
+        </div>
+
+        <h2>Comments</h2>
+
+        {% for comment in comments %}
+            <div>
+                <p><strong>{{ comment.author }}</strong> said on {{ comment.created_on }}:</p>
+                <p>{{ comment.comment }}</p>
+            </div>
+        {% empty %}
+            <p>No comments yet.</p>
+        {% endfor %}
+
+
+        <h2>Add a Comment</h2>
+        <form method="post" action="">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Submit Comment</button>
+        </form>
+        
+    </body>
+</html>

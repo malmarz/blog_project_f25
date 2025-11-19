@@ -1,0 +1,20 @@
+<html>
+    <body>
+        <h1>{{ title }}</h1>
+        <!-- Blog posts will be listed here -->
+
+        <ul>
+        {% for p in posts %}
+            <li>
+            <b><a href="{% url 'post-detail' p.id %}">{{ p.title }}</a></b> posted {{ p.created_on|timesince }} ago
+            </li>
+        {% endfor %}
+        </ul>
+
+
+        <form>
+            <input type="text" name="q" placeholder="Search...">
+            <button type="submit">Search</button>
+            </form>
+    </body>
+</html>
