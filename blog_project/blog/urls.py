@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.urls import path
 from .views import (list_posts_view, list_published_posts_view, search_posts_view,
-                    show_post, create_post_view)
+                    show_post, create_post_view, edit_post_view, delete_post_view)
 
 urlpatterns = [
     path('posts/', list_posts_view, name='post-list'),
@@ -24,4 +24,7 @@ urlpatterns = [
     path('posts/search/<str:q>/', search_posts_view, name='post-search'),
     path('show-post/<int:pid>/', show_post, name='post-detail'),
     path('create-post/', create_post_view, name='post-create'),
+    path('edit-post/<int:pid>/', edit_post_view, name='post-edit'),
+    path('delete-post/<int:pid>/', delete_post_view, name='post-delete'),
+
 ]
