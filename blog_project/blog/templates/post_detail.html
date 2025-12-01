@@ -8,5 +8,28 @@
         <div>
             {{ post.body }}
         </div>
+
+
+        <h3>Comments</h3>
+        <ul>
+            {% for c in post.comment_set.all %}
+            <li>
+                {% if c.author %}
+                    {{ c.author }}: 
+                {% else %}
+                    Anonymous:
+                {% endif %}
+                
+                {{ c.comment}} posted at {{ c.created_on|timesince }} ago
+            </li>
+            {% endfor %}
+        </ul>
+
+<h2>Add a Comment</h2>
+        <form action="." method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input type="submit" value="Add Comment">
+        </form>
     </body>
 </html>

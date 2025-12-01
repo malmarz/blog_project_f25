@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.utils.text import slugify
 
 from .models import Post
-from .forms import PostForm
+from .forms import PostForm, CommentForm
 
 # Create your views here.
 def list_posts_view(request):
@@ -37,7 +37,19 @@ def search_posts_view(request, q):
 
 def show_post(request, pid):
     p = Post.objects.get(pk=pid)
-    c = {'post': p}
+    form = CommentForm(request.POST or None) # or initial={"post":p.pk, 'author':'Anonymous'}
+    
+    
+    c = {
+        'post': p,
+        'form': form
+        }
+    
+    if form.is_valid():
+        comment = form.save(commit=False)
+        comment.post = p
+        comment.save()
+
     return render(request, 'post_detail.html', c)
 
 def create_post_view(request):

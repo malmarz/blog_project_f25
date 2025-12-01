@@ -6,7 +6,11 @@
         <ul>
         {% for p in posts %}
             <li>
-            <b><a href="{% url 'post-detail' p.id %}">{{ p.title }}</a></b> posted {{ p.created_on|timesince }} ago | <a href="{% url 'post-edit' p.pk %}">Edit</a> | <a href="{% url 'post-delete' p.pk %}">Delete</a>"
+            <b><a href="{% url 'post-detail' p.id %}">{{ p.title }}</a></b> posted {{ p.created_on|timesince }} ago | <a href="{% url 'post-edit' p.pk %}">Edit</a> | <a href="{% url 'post-delete' p.pk %}">Delete</a>
+
+            Number of comments: {{ p.comment_set.count }}
+            Last comment: {{ p.comment_set.last.created_on|timesince }} ago
+
             </li>
         {% endfor %}
         </ul>
